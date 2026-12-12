@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Personalized Training — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Personalized Home Training</h1>
+        <p class="page-subtitle">Playful, parent-guided exercises tailored for <strong>{{ active_child.full_name }}</strong>.</p>
+      </div>
+      <div class="badge badge-green" style="font-size:0.88rem;padding:8px 14px;">
+        <span id="completedCount">{{ completed_count }}</span> / {{ modules|length }} Modules Completed
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      {% for m in modules %}
+      <div class="card {{ 'card-mint' if m.is_completed else '' }}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;">
+          <div>
+            <span class="badge badge-neutral" style="margin-bottom:8px;">{{ m.category }}</span>
+            <h2 class="card-title" style="margin:0;">{{ m.title }}</h2>
+          </div>
+          <span class="badge {{ 'badge-green' if m.is_completed else 'badge-amber' }}" id="status-badge-{{ m.id }}">
+            {{ 'Completed' if m.is_completed else m.difficulty }}
+          </span>
+        </div>
+
+        <p style="color:var(--slate-600);font-size:0.92rem;margin:0 0 12px;">{{ m.description }}</p>
+
+        <ul style="margin:0 0 16px;padding-left:18px;color:var(--slate-700);font-size:0.88rem;">
+          {% for step in m.steps %}
+            <li style="margin-bottom:4px;">{{ step }}</li>
+          {% endfor %}
+        </ul>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--slate-200);">
+          <span class="card-muted">{{ m.duration_minutes }} mins &bull; Ages {{ m.target_age_group }}</span>
+          <button
+            type="button"
+            class="btn btn-sm {{ 'btn-outline' if m.is_completed else 'btn-primary' }} toggle-module-btn"
+            data-id="{{ m.id }}"
+          >
+            {{ 'Mark Incomplete' if m.is_completed else 'Mark Completed' }}
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll(".toggle-module-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const id = btn.dataset.id;
+    try {
+      const res = await window.apiRequest(`/api/training/${id}/toggle`, { method: "POST" });
+      const done = res.module.is_completed;
+      btn.textContent = done ? "Mark Incomplete" : "Mark Completed";
+      btn.className = `btn btn-sm ${done ? "btn-outline" : "btn-primary"} toggle-module-btn`;
+
+      const badge = document.getElementById(`status-badge-${id}`);
+      badge.textContent = done ? "Completed" : res.module.difficulty;
+      badge.className = `badge ${done ? "badge-green" : "badge-amber"}`;
+
+      const countEl = document.getElementById("completedCount");
+      const current = parseInt(countEl.textContent, 10) || 0;
+      countEl.textContent = done ? current + 1 : Math.max(0, current - 1);
+
+      window.showToast(res.message);
+    } catch (err) {
+      window.showToast(err.message, true);
+    }
+  });
+});
+</script>
+{% endblock %}

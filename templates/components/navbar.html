@@ -1,0 +1,62 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="{{ url_for('pages.home') }}" class="brand">
+      <span class="brand-badge" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </span>
+      <span>SproutSpeech</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="{{ url_for('pages.home') }}" class="nav-link {{ 'active' if active_page == 'home' else '' }}">Home</a></li>
+      <li><a href="{{ url_for('pages.dashboard') }}" class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}">Dashboard</a></li>
+      <li><a href="{{ url_for('pages.child_profile') }}" class="nav-link {{ 'active' if active_page == 'child_profile' else '' }}">Child Profile</a></li>
+      <li><a href="{{ url_for('pages.record_speech') }}" class="nav-link {{ 'active' if active_page == 'record' else '' }}">Record Speech</a></li>
+      <li><a href="{{ url_for('pages.prediction_result') }}" class="nav-link {{ 'active' if active_page == 'prediction' else '' }}">Prediction</a></li>
+      <li><a href="{{ url_for('pages.training') }}" class="nav-link {{ 'active' if active_page == 'training' else '' }}">Training</a></li>
+      <li><a href="{{ url_for('pages.progress') }}" class="nav-link {{ 'active' if active_page == 'progress' else '' }}">Progress</a></li>
+      <li><a href="{{ url_for('pages.about') }}" class="nav-link {{ 'active' if active_page == 'about' else '' }}">About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      {% if user %}
+        <span class="badge badge-green hide-mobile">{{ user.full_name.split(' ')[0] }}</span>
+        <a href="{{ url_for('pages.logout') }}" class="btn btn-outline btn-sm hide-mobile">Sign Out</a>
+      {% else %}
+        <a href="{{ url_for('pages.login') }}" class="btn btn-outline btn-sm hide-mobile">Login</a>
+        <a href="{{ url_for('pages.register') }}" class="btn btn-primary btn-sm hide-mobile">Get Started</a>
+      {% endif %}
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+    <div class="mobile-menu-links">
+      <a href="{{ url_for('pages.home') }}" class="nav-link {{ 'active' if active_page == 'home' else '' }}">Home</a>
+      <a href="{{ url_for('pages.dashboard') }}" class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}">Parent Dashboard</a>
+      <a href="{{ url_for('pages.child_profile') }}" class="nav-link {{ 'active' if active_page == 'child_profile' else '' }}">Child Profile</a>
+      <a href="{{ url_for('pages.record_speech') }}" class="nav-link {{ 'active' if active_page == 'record' else '' }}">Speech Recording & Upload</a>
+      <a href="{{ url_for('pages.prediction_result') }}" class="nav-link {{ 'active' if active_page == 'prediction' else '' }}">Prediction Result</a>
+      <a href="{{ url_for('pages.training') }}" class="nav-link {{ 'active' if active_page == 'training' else '' }}">Personalized Training</a>
+      <a href="{{ url_for('pages.progress') }}" class="nav-link {{ 'active' if active_page == 'progress' else '' }}">Progress Dashboard</a>
+      <a href="{{ url_for('pages.about') }}" class="nav-link {{ 'active' if active_page == 'about' else '' }}">About</a>
+      <hr style="border:none;border-top:1px solid var(--slate-200);margin:6px 0;" />
+      {% if user %}
+        <a href="{{ url_for('pages.logout') }}" class="btn btn-outline btn-sm">Sign Out</a>
+      {% else %}
+        <a href="{{ url_for('pages.login') }}" class="btn btn-outline btn-sm">Login</a>
+        <a href="{{ url_for('pages.register') }}" class="btn btn-primary btn-sm">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>

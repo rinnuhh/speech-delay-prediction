@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Child Profile — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Child Profile</h1>
+        <p class="page-subtitle">Keep age, language background, and clinical notes up to date for accurate screening.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        {% for c in children %}
+          <a href="{{ url_for('pages.child_profile', child_id=c.id) }}" class="btn btn-sm {{ 'btn-primary' if c.id == active_child.id else 'btn-outline' }}">
+            {{ c.full_name }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:16px;">Edit Active Child Details</h2>
+        <form id="editChildForm">
+          <input type="hidden" id="child_id" value="{{ active_child.id }}" />
+          <div class="form-group">
+            <label class="form-label" for="full_name">Child's Full Name</label>
+            <input class="form-control" id="full_name" value="{{ active_child.full_name }}" required />
+          </div>
+          <div class="grid grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="date_of_birth">Date of Birth</label>
+              <input class="form-control" type="date" id="date_of_birth" value="{{ active_child.date_of_birth }}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="age_months">Age (Months)</label>
+              <input class="form-control" type="number" id="age_months" min="6" max="96" value="{{ active_child.age_months }}" required />
+            </div>
+          </div>
+          <div class="grid grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="gender">Gender</label>
+              <select class="form-control" id="gender">
+                <option value="male" {{ 'selected' if active_child.gender == 'male' else '' }}>Male</option>
+                <option value="female" {{ 'selected' if active_child.gender == 'female' else '' }}>Female</option>
+                <option value="other" {{ 'selected' if active_child.gender == 'other' else '' }}>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="primary_language">Primary Language</label>
+              <input class="form-control" id="primary_language" value="{{ active_child.primary_language }}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="known_conditions">Hearing / Medical History</label>
+            <input class="form-control" id="known_conditions" value="{{ active_child.known_conditions }}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="notes">Parent Observations</label>
+            <textarea class="form-control" id="notes">{{ active_child.notes }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </form>
+      </div>
+
+      <div class="card card-mint">
+        <h2 class="card-title" style="margin-bottom:16px;">Add Another Child</h2>
+        <form id="addChildForm">
+          <div class="form-group">
+            <label class="form-label" for="new_name">Child's Full Name</label>
+            <input class="form-control" id="new_name" placeholder="e.g. Noah Jenkins" required />
+          </div>
+          <div class="grid grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="new_dob">Date of Birth</label>
+              <input class="form-control" type="date" id="new_dob" value="2024-06-01" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new_age">Age (Months)</label>
+              <input class="form-control" type="number" id="new_age" min="6" max="96" value="30" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="new_lang">Primary Language</label>
+            <input class="form-control" id="new_lang" value="English" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="new_notes">Initial Notes</label>
+            <textarea class="form-control" id="new_notes" placeholder="Favorite words, gestures, or speech concerns..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary">Add Child Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("editChildForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const id = document.getElementById("child_id").value;
+  try {
+    const res = await window.apiRequest(`/api/children/${id}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        full_name: document.getElementById("full_name").value,
+        date_of_birth: document.getElementById("date_of_birth").value,
+        age_months: document.getElementById("age_months").value,
+        gender: document.getElementById("gender").value,
+        primary_language: document.getElementById("primary_language").value,
+        known_conditions: document.getElementById("known_conditions").value,
+        notes: document.getElementById("notes").value
+      })
+    });
+    window.showToast(res.message);
+  } catch (err) {
+    window.showToast(err.message, true);
+  }
+});
+
+document.getElementById("addChildForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const res = await window.apiRequest("/api/children", {
+      method: "POST",
+      body: JSON.stringify({
+        full_name: document.getElementById("new_name").value,
+        date_of_birth: document.getElementById("new_dob").value,
+        age_months: document.getElementById("new_age").value,
+        primary_language: document.getElementById("new_lang").value,
+        notes: document.getElementById("new_notes").value
+      })
+    });
+    window.showToast(res.message);
+    window.location.href = `/child-profile?child_id=${res.child.id}`;
+  } catch (err) {
+    window.showToast(err.message, true);
+  }
+});
+</script>
+{% endblock %}

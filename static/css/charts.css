@@ -1,0 +1,81 @@
+/* Chart & Visualization Helpers */
+.chart-container {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  height: 210px;
+  padding: 16px 8px 0;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.bar-value-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--green-800);
+}
+
+.bar-fill {
+  width: 100%;
+  max-width: 44px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, var(--green-500), var(--green-600));
+  transition: height 0.5s ease;
+}
+
+.bar-x-label {
+  font-size: 0.78rem;
+  color: var(--slate-600);
+  font-weight: 600;
+  padding-top: 8px;
+}
+
+.risk-ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  background: conic-gradient(var(--green-600) calc(var(--pct, 50) * 1%), var(--slate-100) 0);
+}
+
+.risk-ring-inner {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.risk-ring-num {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  line-height: 1;
+}
+
+.risk-ring-sub {
+  font-size: 0.75rem;
+  color: var(--slate-500);
+  margin-top: 4px;
+}

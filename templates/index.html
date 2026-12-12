@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}SproutSpeech — Early Speech Delay Prediction &amp; Training{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">Pediatric Speech Screening &amp; Guided Play</span>
+      <h1 class="hero-title">Helping every child find their <span>confident voice</span> early.</h1>
+      <p class="hero-desc">
+        SproutSpeech combines gentle, child-friendly speech recording with structured milestone insights
+        and daily home training exercises designed for parents and pediatricians.
+      </p>
+      <div class="hero-cta">
+        <a href="{{ url_for('pages.record_speech') }}" class="btn btn-primary btn-lg">Start Speech Screening</a>
+        <a href="{{ url_for('pages.dashboard') }}" class="btn btn-outline btn-lg">Explore Parent Dashboard</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div>
+          <div style="font-size:0.82rem;color:var(--slate-500);font-weight:600;">SAMPLE SCREENING PREVIEW</div>
+          <div style="font-size:1.15rem;font-weight:700;color:var(--slate-900);">Leo, 39 Months</div>
+        </div>
+        <span class="badge badge-green">Active Plan</span>
+      </div>
+      <div style="background:var(--green-50);border:1px solid var(--green-200);border-radius:14px;padding:16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;margin-bottom:8px;">
+          <span>Clarity Milestone Progress</span>
+          <span style="color:var(--green-700);">74% (+22% in 6 wks)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:74%;"></div></div>
+      </div>
+      <div class="grid grid-2" style="gap:12px;">
+        <div style="padding:14px;border:1px solid var(--slate-200);border-radius:12px;">
+          <div style="font-size:0.78rem;color:var(--slate-500);">Expressive Words</div>
+          <div style="font-size:1.35rem;font-weight:700;color:var(--green-700);">141</div>
+        </div>
+        <div style="padding:14px;border:1px solid var(--slate-200);border-radius:12px;">
+          <div style="font-size:0.78rem;color:var(--slate-500);">Weekly Sessions</div>
+          <div style="font-size:1.35rem;font-weight:700;color:var(--green-700);">6 / 6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div style="text-align:center;max-width:640px;margin:0 auto 36px;">
+      <h2 class="page-title">Simple, supportive care in 3 steps</h2>
+      <p class="page-subtitle">Built for busy families with clear medical guidance and zero clutter.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card card-mint">
+        <span class="badge badge-green" style="margin-bottom:12px;">Step 1</span>
+        <h3 class="card-title">Record or Upload Speech</h3>
+        <p class="card-muted">Use your device microphone or upload a short 15-second voice clip using playful picture prompts.</p>
+      </div>
+      <div class="card card-mint">
+        <span class="badge badge-green" style="margin-bottom:12px;">Step 2</span>
+        <h3 class="card-title">Review Risk Screening</h3>
+        <p class="card-muted">Receive an easy-to-read summary of clarity, vocabulary, and rhythm milestones with next steps.</p>
+      </div>
+      <div class="card card-mint">
+        <span class="badge badge-green" style="margin-bottom:12px;">Step 3</span>
+        <h3 class="card-title">Practice &amp; Track Growth</h3>
+        <p class="card-muted">Follow 10-minute personalized home games and monitor weekly progress on your family dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

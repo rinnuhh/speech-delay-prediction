@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Speech Recording &amp; Audio Upload — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Speech Recording &amp; Audio Upload</h1>
+        <p class="page-subtitle">Record a 10–30 second natural speech clip or upload an audio file for placeholder screening.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <h2 class="card-title">1. Session Setup</h2>
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label" for="childSelect">Select Child</label>
+          <select class="form-control" id="childSelect">
+            {% for c in children %}
+              <option value="{{ c.id }}" {{ 'selected' if c.id == active_child.id else '' }}>{{ c.full_name }} ({{ c.age_months }} months)</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="promptSelect">Guided Prompt</label>
+          <select class="form-control" id="promptSelect">
+            {% for p in prompts %}
+              <option value="{{ p }}">{{ p }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="waveform-box">
+          <canvas id="waveformCanvas" width="520" height="84" style="width:100%;height:84px;"></canvas>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div id="recordTimer" style="font-size:1.35rem;font-weight:800;color:var(--green-700);">00:00</div>
+            <div id="recordStatus" class="card-muted">Ready to record</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" id="recordBtn" class="btn btn-primary">Start Recording</button>
+            <button type="button" id="stopBtn" class="btn btn-outline" disabled>Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-mint">
+        <h2 class="card-title">2. Or Upload an Audio File</h2>
+        <p class="card-muted" style="margin-bottom:14px;">Supports WAV, MP3, WEBM, OGG, and M4A (max 25 MB).</p>
+
+        <div id="dropzone" class="dropzone">
+          <p style="margin:0 0 6px;font-weight:700;color:var(--green-800);">Drag &amp; drop audio file here</p>
+          <p style="margin:0;font-size:0.86rem;color:var(--slate-600);">or click to browse from your device</p>
+          <input type="file" id="audioFileInput" accept="audio/*" hidden />
+        </div>
+
+        <p id="selectedFileName" style="margin:12px 0 8px;font-size:0.88rem;font-weight:600;color:var(--slate-700);">
+          No file selected yet (you can also submit a simulated sample).
+        </p>
+
+        <audio id="audioPreview" controls style="width:100%;display:none;margin-bottom:14px;"></audio>
+
+        <button type="button" id="submitAudioBtn" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;">
+          Analyze Speech Sample
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:12px;">Recent Recordings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Prompt Used</th>
+              <th>Source</th>
+              <th>Duration</th>
+              <th>Recorded At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recent_recordings %}
+            <tr>
+              <td><strong>{{ r.file_name }}</strong></td>
+              <td>{{ r.prompt_used }}</td>
+              <td><span class="badge badge-neutral">{{ r.source_type|capitalize }}</span></td>
+              <td>{{ r.duration_seconds }}s</td>
+              <td>{{ r.recorded_at }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recorder.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Progress Dashboard — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Progress Dashboard</h1>
+        <p class="page-subtitle">Weekly speech clarity, expressive vocabulary, and home practice consistency for <strong>{{ active_child.full_name }}</strong>.</p>
+      </div>
+      <button type="button" id="logCheckpointBtn" class="btn btn-primary">+ Log Weekly Checkpoint</button>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">Speech Clarity Trend (%)</h2>
+        <div class="chart-container">
+          <svg id="clarityChart" viewBox="0 0 640 220" style="width:100%;height:auto;"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">Expressive Vocabulary Growth (Words)</h2>
+        <div class="bar-chart" id="vocabBarChart">
+          {% for log in progress_logs %}
+          <div class="bar-col">
+            <span class="bar-value-label">{{ log.vocabulary_words }}</span>
+            <div class="bar-fill" style="height: {{ [100, (log.vocabulary_words / 1.8)|round|int]|min }}%;"></div>
+            <span class="bar-x-label">{{ log.week_label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:12px;">Weekly Milestone Log</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Date Logged</th>
+              <th>Clarity Score</th>
+              <th>Active Vocabulary</th>
+              <th>Sessions Completed</th>
+            </tr>
+          </thead>
+          <tbody id="progressTableBody">
+            {% for log in progress_logs|reverse %}
+            <tr>
+              <td><strong>{{ log.week_label }}</strong></td>
+              <td>{{ log.logged_at }}</td>
+              <td><span class="badge badge-green">{{ log.clarity_score }}%</span></td>
+              <td>{{ log.vocabulary_words }} words</td>
+              <td>{{ log.sessions_completed }} sessions</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+const initialLogs = {{ progress_logs | tojson }};
+window.renderClarityTrend("clarityChart", initialLogs);
+
+document.getElementById("logCheckpointBtn").addEventListener("click", async () => {
+  try {
+    const res = await window.apiRequest("/api/progress/log", {
+      method: "POST",
+      body: JSON.stringify({ child_id: {{ active_child.id }} })
+    });
+    window.showToast(res.message);
+    setTimeout(() => window.location.reload(), 500);
+  } catch (err) {
+    window.showToast(err.message, true);
+  }
+});
+</script>
+{% endblock %}

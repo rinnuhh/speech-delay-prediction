@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Login — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="auth-wrap card">
+      <div style="text-align:center;margin-bottom:22px;">
+        <span class="badge badge-green" style="margin-bottom:10px;">Parent Portal</span>
+        <h1 class="page-title" style="font-size:1.65rem;">Welcome back</h1>
+        <p class="page-subtitle">Sign in to view your child's speech milestones and training plan.</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-control" type="email" id="email" name="email" value="parent@demo.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" type="password" id="password" name="password" value="demo1234" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+
+      <div class="medical-note" style="margin-top:18px;">
+        <div>
+          <strong>Demo credentials:</strong> <code>parent@demo.com</code> / <code>demo1234</code>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin:18px 0 0;font-size:0.9rem;color:var(--slate-600);">
+        New to SproutSpeech? <a href="{{ url_for('pages.register') }}" style="color:var(--green-700);font-weight:600;">Create an account</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const res = await window.apiRequest("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      })
+    });
+    window.showToast(res.message);
+    window.location.href = res.redirect || "/dashboard";
+  } catch (err) {
+    window.showToast(err.message, true);
+  }
+});
+</script>
+{% endblock %}

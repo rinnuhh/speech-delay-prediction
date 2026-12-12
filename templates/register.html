@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Register — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="auth-wrap card">
+      <div style="text-align:center;margin-bottom:22px;">
+        <span class="badge badge-green" style="margin-bottom:10px;">Create Account</span>
+        <h1 class="page-title" style="font-size:1.65rem;">Join SproutSpeech</h1>
+        <p class="page-subtitle">Start tracking early speech milestones in minutes.</p>
+      </div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label" for="full_name">Parent / Guardian Full Name</label>
+          <input class="form-control" type="text" id="full_name" placeholder="e.g. Sarah Jenkins" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-control" type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone Number (Optional)</label>
+          <input class="form-control" type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password (min 6 characters)</label>
+          <input class="form-control" type="password" id="password" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Parent Account</button>
+      </form>
+
+      <p style="text-align:center;margin:18px 0 0;font-size:0.9rem;color:var(--slate-600);">
+        Already registered? <a href="{{ url_for('pages.login') }}" style="color:var(--green-700);font-weight:600;">Sign in</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const res = await window.apiRequest("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({
+        full_name: document.getElementById("full_name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        password: document.getElementById("password").value
+      })
+    });
+    window.showToast(res.message);
+    window.location.href = res.redirect || "/dashboard";
+  } catch (err) {
+    window.showToast(err.message, true);
+  }
+});
+</script>
+{% endblock %}

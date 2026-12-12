@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}About — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">About SproutSpeech</h1>
+        <p class="page-subtitle">A gentle, parent-centered prototype for early childhood speech delay screening and home practice.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <h2 class="card-title">Our Mission</h2>
+        <p style="color:var(--slate-700);">
+          Early identification between 18 and 48 months makes a meaningful difference in childhood communication outcomes.
+          SproutSpeech is designed to give parents a calm, approachable way to capture short speech samples,
+          understand developmental milestones, and turn everyday play into structured speech practice.
+        </p>
+      </div>
+
+      <div class="card card-mint">
+        <h2 class="card-title">System Architecture (Current Prototype)</h2>
+        <ul style="margin:8px 0 0;padding-left:18px;color:var(--slate-700);font-size:0.93rem;">
+          <li><strong>Frontend:</strong> Responsive HTML5, CSS3 (Green &amp; White design system), Vanilla JavaScript</li>
+          <li><strong>Backend:</strong> Python Flask with modular page and REST API blueprints</li>
+          <li><strong>Database:</strong> MySQL schema + seed data with automatic dummy fallback</li>
+          <li><strong>AI Layer:</strong> Placeholder screening endpoints ready for future ML model integration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="medical-note">
+      <div>
+        <strong>Important Medical Disclaimer:</strong> SproutSpeech is currently a prototype using dummy data and placeholder APIs.
+        It does not provide clinical diagnosis or replace evaluation by a qualified pediatrician or Speech-Language Pathologist (SLP).
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "components/stat_card.html" import stat_card %}
+{% block title %}Parent Dashboard — SproutSpeech{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Hello, {{ user.full_name.split(' ')[0] }}</h1>
+        <p class="page-subtitle">
+          Active profile: <strong>{{ active_child.full_name }}</strong> ({{ active_child.age_months }} months)
+          &bull; Storage: <span class="badge badge-neutral">{{ 'MySQL Connected' if db_status.connected else 'Dummy Data Mode' }}</span>
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="{{ url_for('pages.record_speech') }}" class="btn btn-primary">+ New Speech Recording</a>
+        <a href="{{ url_for('pages.child_profile') }}" class="btn btn-outline">Manage Child Profile</a>
+      </div>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:24px;">
+      {{ stat_card("Latest Risk Status", latest_prediction.risk_level if latest_prediction else "Pending", "Score: " ~ (latest_prediction.risk_score if latest_prediction else 0) ~ "/100", "pulse") }}
+      {{ stat_card("Speech Recordings", recordings|length, "Ready for review", "mic") }}
+      {{ stat_card("Training Completed", completed_count ~ " / " ~ modules|length, "Daily 10-min exercises", "book") }}
+      {{ stat_card("Clarity Growth", progress_logs[-1].clarity_score ~ "%" if progress_logs else "N/A", "6-week milestone trend", "chart") }}
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 class="card-title" style="margin:0;">Latest Screening Summary</h2>
+          <a href="{{ url_for('pages.prediction_result') }}" class="btn btn-secondary btn-sm">Full Report</a>
+        </div>
+        {% if latest_prediction %}
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span class="badge {{ 'badge-green' if latest_prediction.risk_level == 'Low Risk' else ('badge-amber' if latest_prediction.risk_level == 'Moderate Risk' else 'badge-rose') }}">
+              {{ latest_prediction.risk_level }}
+            </span>
+            <span class="card-muted">Confidence: {{ latest_prediction.confidence_pct }}%</span>
+          </div>
+          <p style="margin:0 0 12px;color:var(--slate-700);">{{ latest_prediction.summary }}</p>
+          <div class="medical-note">{{ latest_prediction.recommendation }}</div>
+        {% else %}
+          <p class="card-muted">No screenings recorded yet. Start by recording a 15-second voice sample.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 class="card-title" style="margin:0;">Today's Personalized Training</h2>
+          <a href="{{ url_for('pages.training') }}" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          {% for m in modules[:3] %}
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--slate-200);border-radius:12px;">
+            <div>
+              <div style="font-weight:600;color:var(--slate-900);">{{ m.title }}</div>
+              <div class="card-muted">{{ m.category }} &bull; {{ m.duration_minutes }} min</div>
+            </div>
+            <span class="badge {{ 'badge-green' if m.is_completed else 'badge-neutral' }}">
+              {{ 'Done' if m.is_completed else 'Up Next' }}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
