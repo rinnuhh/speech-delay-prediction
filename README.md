@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # SproutSpeech — AI-Based Early Speech Delay Prediction & Training System
 
 A clean, medical, and child-friendly web application prototype for early childhood speech delay screening, parent tracking, and personalized home training.
